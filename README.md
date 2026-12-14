@@ -1,62 +1,85 @@
 # Health Monitor
 
-A lightweight Python CLI tool that generates a quick computer health report—covering disk space, folder size, and the top 5 largest files—and appends a one-line summary to a persistent log file. Built using only the Python standard library.
+A lightweight Python CLI tool for system health monitoring—covering disk space, folder sizes, largest files, and backup file freshness—built using only the Python standard library.
 
-## Features
+## Project Structure
 
-- **Disk Usage Overview**: Reports total, used, and free disk space in GB alongside the free space percentage (`shutil.disk_usage`).
-- **Recursive Folder Size**: Calculates the total size of all files within any target directory (`os.walk`).
-- **Top 5 Largest Files**: Identifies and ranks the 5 largest files in the scanned directory using `heapq.nlargest`.
-- **Human-Readable Units**: Automatically formats raw byte counts into `B`, `KB`, `MB`, `GB`, or `TB`.
-- **Persistent Health Log**: Appends a timestamped summary line to `health_log.txt` on every successful run without overwriting previous entries.
-- **Graceful Error Handling**: Handles missing paths, non-directory paths, and restricted/unreadable files without crashing.
+- `main.py` — Runs configured checks, prints ANSI-colored `OK` / `WARN` / `FAIL` results, logs up to 50 runs in `history.json`, and supports `--summary`.
+- `checks.py` — Defines the `Check` base class and subclasses (`DiskSpaceCheck`, `FolderSizeCheck`, `LargeFileCheck`, `FileAgeCheck`), plus `build_checks(cfg)`.
+- `config.py` — Loads monitoring thresholds and watched folders from `config.json`.
+- `config.json` — JSON configuration for thresholds and watched paths.
+- `monitor.py` — Week 1 standalone interactive script and shared helper functions (`disk_usage`, `folder_size`, `largest_files`, `human_size`).
+- `history.json` — Stores the last 50 check runs (auto-created on first run).
 
 ## Requirements
 
-- Python 3.10+ (uses only standard library modules: `datetime`, `heapq`, `os`, `shutil`)
+- Python 3.10+ (standard library only: `argparse`, `datetime`, `heapq`, `json`, `os`, `pathlib`, `shutil`, `time`)
+
+## Configuration (`config.json`)
+
+Edit `config.json` to adjust thresholds or watched folders without modifying any Python code:
+
+```json
+{
+  "min_free_percent": 15.0,
+  "warn_free_percent": 25.0,
+  "max_folder_mb": 500.0,
+  "warn_folder_mb": 250.0,
+  "max_file_mb": 500.0,
+  "warn_file_mb": 100.0,
+  "folders": [
+    "."
+  ],
+  "backup_folder": ".",
+  "max_backup_age_days": 7
+}
+```
 
 ## Usage
 
-Run the script from your terminal:
+### Run all configured health checks
+
+```bash
+python main.py
+```
+
+Example output:
+
+```text
+[OK  ] DiskSpace (.): 232.28 GB free of 475.62 GB (48.8% free, min 15.0%)
+[OK  ] FolderSize (.): 68.4 KB (0.07 MB / max 500.0 MB)
+[OK  ] LargeFile (.): Largest: checks.cpython-311.pyc (11.8 KB / max 500.0 MB)
+[OK  ] FileAge (.): Newest file is 0.0 days old (limit 7.0 days)
+```
+
+You can also pass a custom config file:
+
+```bash
+python main.py --config path/to/config.json
+```
+
+### View failure summary
+
+Reads `history.json` (up to the last 50 runs) and prints how many times each check failed:
+
+```bash
+python main.py --summary
+```
+
+Example output:
+
+```text
+Failure Summary (across 1 recorded run(s)):
+  DiskSpace (.)             0 FAIL(s)
+  FolderSize (.)            0 FAIL(s)
+  LargeFile (.)             0 FAIL(s)
+  FileAge (.)               0 FAIL(s)
+```
+
+### Week 1 standalone interactive report
 
 ```bash
 python monitor.py
 ```
 
-When prompted, enter a folder path to scan, or press **Enter** to scan the current working directory:
-
-```text
-Enter folder to scan (press Enter for current folder): ~/Downloads
-```
-
-### Sample Output
-
-```text
-=== Computer Health Report ===
-Timestamp : 2026-12-14 12:45:21
-Folder    : C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor
-Disk Space: 240.77 GB used / 475.62 GB total (234.85 GB free, 49.4%)
-Folder Size: 9.9 KB
-
-Top 5 Largest Files:
-  1.     6.5 KB  C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor\__pycache__\monitor.cpython-311.pyc
-  2.     3.3 KB  C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor\monitor.py
-  3.      121 B  C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor\health_log.txt
-
-Summary appended to C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor\health_log.txt
-```
-
-### Log Format (`health_log.txt`)
-
-Each valid run appends one line in the following format:
-
-```text
-2026-12-14 12:45:21 | Free Disk: 49.4% | Folder (C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor): 9.9 KB
-```
-
-## Functions
-
-- `disk_usage(path: str) -> tuple[float, float, float]`: Returns `(total, used, free)` disk space in GB.
-- `folder_size(path: str) -> int`: Returns the total size in bytes of all files under `path`.
-- `largest_files(path: str, n: int = 5) -> list[tuple[int, str]]`: Returns the `n` largest files as `(size, filepath)` tuples, largest first.
-- `human_size(num_bytes: int) -> str`: Converts a byte count into a human-readable string (e.g., `5242880` -> `5.0 MB`).
+Prompts for a folder path (or Enter for the current folder), prints disk space, folder size, and the top 5 largest files, and appends a one-line summary to `health_log.txt`.

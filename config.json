@@ -1,0 +1,13 @@
+{
+  "min_free_percent": 15.0,
+  "warn_free_percent": 25.0,
+  "max_folder_mb": 500.0,
+  "warn_folder_mb": 250.0,
+  "max_file_mb": 500.0,
+  "warn_file_mb": 100.0,
+  "folders": [
+    "."
+  ],
+  "backup_folder": ".",
+  "max_backup_age_days": 7
+}
