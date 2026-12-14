@@ -1,0 +1,4 @@
+2026-12-14 12:45:07 | Free Disk: 49.4% | Folder (C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor): 9.7 KB
+2026-12-14 12:45:21 | Free Disk: 49.4% | Folder (C:\Users\TIYAS DEY\.gemini\antigravity\scratch\health-monitor): 9.9 KB
+2026-12-14 12:45:21 | Free Disk: 49.4% | Folder (C:\Users\TIYAS DEY\.gemini\antigravity\scratch): 3.2 GB
+2026-12-14 12:49:31 | Free Disk: 49.4% | Folder (C:\Users\TIYAS DEY\Downloads): 36.1 GB
