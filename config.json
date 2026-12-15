@@ -9,5 +9,33 @@
     "."
   ],
   "backup_folder": ".",
-  "max_backup_age_days": 7
+  "max_backup_age_days": 7,
+  "website_timeout_sec": 5,
+  "slow_response_ms": 1500,
+  "sites": [
+    {
+      "url": "https://example.com",
+      "expected_text": "Example"
+    },
+    {
+      "url": "https://www.python.org",
+      "expected_text": "Python"
+    },
+    {
+      "url": "https://github.com",
+      "expected_text": "GitHub"
+    },
+    {
+      "url": "https://httpbin.org/status/200",
+      "expected_text": ""
+    },
+    {
+      "url": "https://www.wikipedia.org",
+      "expected_text": "Wikipedia"
+    },
+    {
+      "url": "https://this-site-does-not-exist-99999.example",
+      "expected_text": "Example"
+    }
+  ]
 }

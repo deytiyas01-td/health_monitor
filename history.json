@@ -73,5 +73,225 @@
         "detail": "Newest file is 0.0 days old (limit 7.0 days)"
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-15 12:11:52",
+    "results": [
+      {
+        "name": "DiskSpace (.)",
+        "status": "OK",
+        "detail": "222.81 GB free of 475.62 GB (46.8% free, min 15.0%)"
+      },
+      {
+        "name": "FolderSize (.)",
+        "status": "OK",
+        "detail": "94.3 KB (0.09 MB / max 500.0 MB)"
+      },
+      {
+        "name": "LargeFile (.)",
+        "status": "OK",
+        "detail": "Largest: checks.cpython-311.pyc (16.8 KB / max 500.0 MB)"
+      },
+      {
+        "name": "FileAge (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit 7.0 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (11 ms)"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (37 ms)"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (29 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (15 ms)"
+      },
+      {
+        "name": "Website (https://www.wikipedia.org)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (29 ms)"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-99999.example)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (11 ms)"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 12:12:26",
+    "results": [
+      {
+        "name": "DiskSpace (.)",
+        "status": "OK",
+        "detail": "222.80 GB free of 475.62 GB (46.8% free, min 15.0%)"
+      },
+      {
+        "name": "FolderSize (.)",
+        "status": "OK",
+        "detail": "96.1 KB (0.09 MB / max 500.0 MB)"
+      },
+      {
+        "name": "LargeFile (.)",
+        "status": "OK",
+        "detail": "Largest: checks.cpython-311.pyc (16.8 KB / max 500.0 MB)"
+      },
+      {
+        "name": "FileAge (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit 7.0 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (711 ms)"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 (63 ms)"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (870 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 (1236 ms)"
+      },
+      {
+        "name": "Website (https://www.wikipedia.org)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (744 ms)"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-99999.example)",
+        "status": "FAIL",
+        "detail": "Connection error: HTTPSConnectionPool(host='this-site-does-not-exist-99999.example', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-site-does-not-exist-99999.example', port=443): Failed to resolve 'this-site-does-not-exist-99999.example' ([Errno 11001] getaddrinfo failed)\"))"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 12:14:20",
+    "results": [
+      {
+        "name": "DiskSpace (.)",
+        "status": "OK",
+        "detail": "222.83 GB free of 475.62 GB (46.9% free, min 15.0%)"
+      },
+      {
+        "name": "FolderSize (.)",
+        "status": "OK",
+        "detail": "98.3 KB (0.10 MB / max 500.0 MB)"
+      },
+      {
+        "name": "LargeFile (.)",
+        "status": "OK",
+        "detail": "Largest: checks.cpython-311.pyc (16.8 KB / max 500.0 MB)"
+      },
+      {
+        "name": "FileAge (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit 7.0 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (1045 ms)"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 (37 ms)"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (726 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 (1349 ms)"
+      },
+      {
+        "name": "Website (https://www.wikipedia.org)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (387 ms)"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-99999.example)",
+        "status": "FAIL",
+        "detail": "Connection error: HTTPSConnectionPool(host='this-site-does-not-exist-99999.example', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-site-does-not-exist-99999.example', port=443): Failed to resolve 'this-site-does-not-exist-99999.example' ([Errno 11001] getaddrinfo failed)\"))"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15 12:17:26",
+    "results": [
+      {
+        "name": "DiskSpace (.)",
+        "status": "OK",
+        "detail": "224.42 GB free of 475.62 GB (47.2% free, min 15.0%)"
+      },
+      {
+        "name": "FolderSize (.)",
+        "status": "OK",
+        "detail": "100.4 KB (0.10 MB / max 500.0 MB)"
+      },
+      {
+        "name": "LargeFile (.)",
+        "status": "OK",
+        "detail": "Largest: checks.cpython-311.pyc (16.8 KB / max 500.0 MB)"
+      },
+      {
+        "name": "FileAge (.)",
+        "status": "OK",
+        "detail": "Newest file is 0.0 days old (limit 7.0 days)"
+      },
+      {
+        "name": "Website (https://example.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (506 ms)"
+      },
+      {
+        "name": "Website (https://www.python.org)",
+        "status": "OK",
+        "detail": "HTTP 200 (47 ms)"
+      },
+      {
+        "name": "Website (https://github.com)",
+        "status": "OK",
+        "detail": "HTTP 200 (261 ms)"
+      },
+      {
+        "name": "Website (https://httpbin.org/status/200)",
+        "status": "OK",
+        "detail": "HTTP 200 (737 ms)"
+      },
+      {
+        "name": "Website (https://www.wikipedia.org)",
+        "status": "FAIL",
+        "detail": "HTTP 403 (243 ms)"
+      },
+      {
+        "name": "Website (https://this-site-does-not-exist-99999.example)",
+        "status": "FAIL",
+        "detail": "Connection error: HTTPSConnectionPool(host='this-site-does-not-exist-99999.example', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-site-does-not-exist-99999.example', port=443): Failed to resolve 'this-site-does-not-exist-99999.example' ([Errno 11001] getaddrinfo failed)\"))"
+      }
+    ]
   }
 ]

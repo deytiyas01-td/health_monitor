@@ -2,6 +2,8 @@ import os
 import time
 from typing import Any
 
+import requests
+
 from monitor import disk_usage, folder_size, human_size, largest_files
 
 
@@ -165,6 +167,69 @@ class FileAgeCheck(Check):
         return self.result("OK", detail)
 
 
+class WebsiteCheck(Check):
+    """Checks website availability, response time, HTTP status, and expected text."""
+
+    def __init__(
+        self,
+        url: str,
+        timeout: float = 5.0,
+        slow_ms: float = 1500.0,
+        expected_text: str = "",
+    ) -> None:
+        super().__init__(f"Website ({url})")
+        self.url = url
+        self.timeout = timeout
+        self.slow_ms = slow_ms
+        self.expected_text = expected_text
+        self.last_record: dict[str, Any] | None = None
+
+    def _record(self, status_code: str | int, response_ms: str | float, status: str) -> None:
+        self.last_record = {
+            "url": self.url,
+            "status_code": status_code,
+            "response_ms": response_ms,
+            "status": status,
+        }
+
+    def run(self) -> dict[str, str]:
+        start = time.perf_counter()
+        try:
+            resp = requests.get(self.url, timeout=self.timeout)
+        except requests.exceptions.Timeout:
+            self._record("", "", "FAIL")
+            return self.result("FAIL", f"Timed out after {self.timeout:.1f}s")
+        except requests.exceptions.ConnectionError as exc:
+            self._record("", "", "FAIL")
+            return self.result("FAIL", f"Connection error: {exc}")
+        except requests.exceptions.RequestException as exc:
+            self._record("", "", "FAIL")
+            return self.result("FAIL", f"Request failed: {exc}")
+
+        elapsed_ms = round((time.perf_counter() - start) * 1000.0, 1)
+
+        if not (200 <= resp.status_code < 300):
+            self._record(resp.status_code, elapsed_ms, "FAIL")
+            return self.result("FAIL", f"HTTP {resp.status_code} ({elapsed_ms:.0f} ms)")
+
+        if self.expected_text and self.expected_text.lower() not in resp.text.lower():
+            self._record(resp.status_code, elapsed_ms, "FAIL")
+            return self.result(
+                "FAIL",
+                f"HTTP {resp.status_code} ({elapsed_ms:.0f} ms) - missing expected text '{self.expected_text}'",
+            )
+
+        if elapsed_ms > self.slow_ms:
+            self._record(resp.status_code, elapsed_ms, "WARN")
+            return self.result(
+                "WARN",
+                f"HTTP {resp.status_code} ({elapsed_ms:.0f} ms > {self.slow_ms:.0f} ms slow)",
+            )
+
+        self._record(resp.status_code, elapsed_ms, "OK")
+        return self.result("OK", f"HTTP {resp.status_code} ({elapsed_ms:.0f} ms)")
+
+
 def build_checks(cfg: dict[str, Any]) -> list[Check]:
     """Build the list of Check instances from the loaded configuration."""
     folders = cfg.get("folders", ["."])
@@ -205,6 +270,25 @@ def build_checks(cfg: dict[str, Any]) -> list[Check]:
             FileAgeCheck(
                 path=backup_folder,
                 max_age_days=float(cfg.get("max_backup_age_days", 7.0)),
+            )
+        )
+
+    timeout_sec = float(cfg.get("website_timeout_sec", 5.0))
+    slow_ms = float(cfg.get("slow_response_ms", 1500.0))
+    for site in cfg.get("sites", []):
+        if isinstance(site, str):
+            url, expected = site, ""
+        elif isinstance(site, dict) and site.get("url"):
+            url = str(site["url"])
+            expected = str(site.get("expected_text", ""))
+        else:
+            continue
+        checks.append(
+            WebsiteCheck(
+                url=url,
+                timeout=timeout_sec,
+                slow_ms=slow_ms,
+                expected_text=expected,
             )
         )
 

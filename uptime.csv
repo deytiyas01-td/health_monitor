@@ -1,0 +1,25 @@
+timestamp,url,status_code,response_ms,status
+2026-12-15 12:11:51,https://example.com,403,11.1,FAIL
+2026-12-15 12:11:51,https://www.python.org,403,37.0,FAIL
+2026-12-15 12:11:51,https://github.com,403,28.9,FAIL
+2026-12-15 12:11:51,https://httpbin.org/status/200,403,15.3,FAIL
+2026-12-15 12:11:51,https://www.wikipedia.org,403,29.3,FAIL
+2026-12-15 12:11:51,https://this-site-does-not-exist-99999.example,403,11.3,FAIL
+2026-12-15 12:12:22,https://example.com,200,711.4,OK
+2026-12-15 12:12:22,https://www.python.org,200,63.4,OK
+2026-12-15 12:12:22,https://github.com,200,870.0,OK
+2026-12-15 12:12:22,https://httpbin.org/status/200,200,1236.1,OK
+2026-12-15 12:12:22,https://www.wikipedia.org,403,744.1,FAIL
+2026-12-15 12:12:22,https://this-site-does-not-exist-99999.example,,,FAIL
+2026-12-15 12:14:17,https://example.com,200,1044.8,OK
+2026-12-15 12:14:17,https://www.python.org,200,36.9,OK
+2026-12-15 12:14:17,https://github.com,200,725.8,OK
+2026-12-15 12:14:17,https://httpbin.org/status/200,200,1348.9,OK
+2026-12-15 12:14:17,https://www.wikipedia.org,403,386.7,FAIL
+2026-12-15 12:14:17,https://this-site-does-not-exist-99999.example,,,FAIL
+2026-12-15 12:17:24,https://example.com,200,506.0,OK
+2026-12-15 12:17:24,https://www.python.org,200,46.8,OK
+2026-12-15 12:17:24,https://github.com,200,260.6,OK
+2026-12-15 12:17:24,https://httpbin.org/status/200,200,737.3,OK
+2026-12-15 12:17:24,https://www.wikipedia.org,403,242.9,FAIL
+2026-12-15 12:17:24,https://this-site-does-not-exist-99999.example,,,FAIL
